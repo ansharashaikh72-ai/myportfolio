@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anshara Intisar | Portfolio</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* --- NEW COLOR PALETTE --- */
+        :root {
+            --primary-bg: #0a0a0c;
+            /* Deep Dark */
+            --card-bg: #16161a;
+            /* Slightly lighter dark */
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --pure-white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--primary-bg);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* --- Section Titles --- */
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 7%;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 2000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--pure-white);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--pure-white);
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        /* --- Button --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--accent-gradient);
+            color: var(--pure-white);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        /* --- Profile Photo --- */
+        .profile-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-pic {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            /* Organic shape */
+            background: var(--accent-gradient);
+            padding: 5px;
+            transition: var(--transition);
+        }
+
+        .profile-wrapper:hover .profile-pic {
+            border-radius: 50%;
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 100px 0;
+        }
+
+        /* Project Card */
+        .project-card {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            border-color: #a855f7;
+            background: #1c1c21;
+        }
+
+        /* Skills */
+        .skills-list {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--pure-white);
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-gradient);
+            border-color: transparent;
+        }
+
+        /* Contact Box */
+        .contact-box {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 20px;
+        }
+
+        .email-link {
+            font-size: 2rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            font-weight: 900;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+
+            .profile-pic {
+                width: 300px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#home" class="logo">ANSHARA<span>.</span></a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="container hero-content">
+            <div class="hero-text" data-aos="fade-right">
+                <p style="color: #a855f7; font-weight: bold; text-transform: uppercase;">Software Engineer</p>
+                <h1>Anshara <br><span>Intisar</span></h1>
+                <p>Crafting digital experiences through elegant code and modern design principles.</p>
+                <a href="#projects" class="btn">View My Work</a>
+            </div>
+
+            <div class="profile-wrapper" data-aos="fade-left">
+                <img src="anshara-photo.jpg" alt="Anshara" class="profile-pic">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container" data-aos="fade-up">
+            <h2>About Us</h2>
+            <div style="text-align: center; max-width: 700px; margin: auto; color: var(--text-dim);">
+                <p style="font-size: 1.3rem;">I am a Software Engineering undergraduate specializing in building
+                    functional, aesthetic, and high-performing web applications. My focus lies in the intersection of
+                    design and logic.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container" data-aos="fade-up">
+            <h2 style="font-size: 2rem;">Education</h2>
+            <div style="text-align: center;">
+                <h3 style="font-size: 1.8rem; color: var(--pure-white);">Bachelors in Software Engineering</h3>
+                <p style="color: #a855f7;">University of Engineering & Technology</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 data-aos="fade-up">My Expertise</h2>
+            <div class="skills-list">
+                <div class="skill-tag" data-aos="zoom-in" data-aos-delay="100">HTML5</div>
+                <div class="skill-tag" data-aos="zoom-in" data-aos-delay="200">CSS3</div>
+                <div class="skill-tag" data-aos="zoom-in" data-aos-delay="300">JavaScript</div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 data-aos="fade-up">Featured Project</h2>
+            <div class="project-card" data-aos="fade-up">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">LMS Portal</h3>
+                <p>A full-scale Learning Management System developed with a focus on seamless user navigation and
+                    responsive design.</p>
+                <p style="margin: 20px 0; font-weight: bold; color: #ec4899;">HTML | CSS | UI Design</p>
+                <a href="#" class="btn" style="padding: 10px 25px; font-size: 0.8rem;">Live Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container" data-aos="zoom-in">
+            <div class="contact-box">
+                <h2>Let's Talk</h2>
+                <p>Have a project in mind? Reach out and let's build something amazing.</p>
+                <a href="mailto:ansharashaikh72@gmail.com" class="email-link">ansharashaikh72@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+        <p style="color: var(--text-dim); font-size: 0.9rem;">&copy; 2024 Anshara Intisar. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+
+</html>
